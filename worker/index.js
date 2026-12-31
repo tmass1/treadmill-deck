@@ -133,7 +133,8 @@ async function runs(req, env, url) {
     try { run = JSON.parse(body); } catch (_) { return new Response('Not JSON', { status: 400 }); }
     if (!run || !Number.isFinite(run.id) || !Number.isFinite(run.at) || !Number.isFinite(run.secs)) return new Response('Not a run', { status: 400 });
     const old = await env.REPORTS.getWithMetadata(runKey(run.id));
-    const logged = !!(old.metadata && old.metadata.logged);
+    // A run marked fit:false is another runner's (1.15.0): kept, but never handed to the owner's Apple Fitness Shortcut.
+    const logged = !!(old.metadata && old.metadata.logged) || run.fit === false;
     await env.REPORTS.put(runKey(run.id), JSON.stringify(run), { metadata: { at: run.at, logged } });
     return json({ ok: true, id: run.id, logged });
   }

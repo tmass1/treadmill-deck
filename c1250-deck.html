@@ -1684,7 +1684,50 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .topbar .right{display:flex;align-items:center;gap:10px}
 .clock{font-size:28px;font-weight:300;letter-spacing:-.01em}
 .day{font-size:15px;font-weight:500;color:var(--muted-foreground)}
-.hgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+/* Home's card row (1.15.0): Just run, this week, then every workout, scrolled sideways. It runs to the screen's
+   edges (the negative margins) so cards slide out under them, and keeps room for their shadows top and bottom. */
+.rail{flex:1;min-height:0;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+  margin:-14px calc(-1*max(28px,3vw)) -20px;padding:14px max(28px,3vw) 20px;scroll-padding:0 max(28px,3vw)}
+.rail::-webkit-scrollbar{display:none}
+.rail::after{content:"";flex:none;width:max(28px,3vw);margin-left:-16px}   /* a scroller drops its end padding */
+.wcards{display:flex;gap:16px;flex:none}
+.rail .card{flex:none;scroll-snap-align:start}
+.rail .jr{width:min(520px,84vw)}
+.rail .wk,.rail .wcard{width:min(324px,84vw)}
+.wtext{display:flex;flex-direction:column;gap:8px}
+.wcard h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gotext{min-width:0}
+.goside{margin-left:auto;display:flex;flex-direction:column;gap:10px;flex:none}
+.goside .goalbtn{margin-left:0;justify-content:flex-start}
+.wkbody{display:flex;flex-direction:column;gap:14px;min-height:0}
+.wkbig{display:flex;align-items:baseline;gap:10px}
+.wkbig b{font-size:clamp(44px,7.4vh,64px);line-height:1;font-weight:300;letter-spacing:-.03em}
+.wkbig span{font-size:17px;color:var(--muted-foreground)}
+.wkdays{display:flex;justify-content:space-between}
+.wkdays span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted-foreground)}
+.wkdays i{display:block;width:26px;height:26px;border-radius:9999px;background:var(--muted)}
+.wkdays .ran i{background:var(--primary)}
+.wkdays .today{color:var(--foreground)}
+.wkdays .today i{box-shadow:0 0 0 2px var(--info)}
+.wkline{margin:0;font-size:16px;color:var(--muted-foreground)}
+.wkrow{display:flex;align-items:center;gap:12px}
+.wkrow .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.wkrow .n{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wkrow .n b{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wkrow .n span{font-size:15px;color:var(--muted-foreground);white-space:nowrap}
+.wkrow .n .lead{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--foreground)}
+.wkrow .lead .ico{width:16px;height:16px;margin-right:4px}
+.avatar{width:44px;height:44px;border-radius:9999px;display:grid;place-items:center;flex:none;font-size:18px;font-weight:600;background:var(--secondary);color:var(--foreground)}
+.who{display:flex;align-items:center;gap:8px;min-width:0}
+.who .pill{height:48px;padding:0 18px 0 6px;font-size:16px;gap:0}
+.who .pill .avatar{width:36px;height:36px;font-size:15px;margin-right:10px}
+.who .pill.add{padding:0 18px}
+.who .pill.add .ico{width:20px;height:20px;margin-right:8px}
+.who .pill[aria-pressed="true"] .avatar{box-shadow:0 0 0 2px var(--info)}
+.histhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.histhead .seg{width:300px;flex:none}
+.histhead .seg button{height:44px;font-size:15px}
+.t-ghost{fill:var(--card);stroke:var(--muted-foreground);stroke-width:4;stroke-dasharray:6 4}
 .card{padding:max(26px,3.6vh) max(26px,2.6vw);display:flex;flex-direction:column;gap:18px;min-height:0;overflow:hidden}
 .card h1{margin:0;font-size:clamp(44px,7.4vh,64px);line-height:1.05;font-weight:300;letter-spacing:-.03em}
 .card h2{margin:0;font-size:clamp(28px,4.8vh,36px);line-height:1.1;font-weight:400;letter-spacing:-.02em}
@@ -1727,12 +1770,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .stat{display:flex;flex-direction:column;gap:2px}
 .stat b{font-size:32px;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 .stat b small{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted-foreground);margin-left:6px;text-transform:uppercase}
-.homefoot{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.homefoot > .pill{height:48px;padding:0 20px;font-size:16px;flex:none}
-.more{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.homefoot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
 /* History */
 .dialog.hist{width:min(820px,100%);max-height:calc(100% - 32px)}
-.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.hstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .hstats > div{display:flex;flex-direction:column;align-items:center;gap:4px}
 .hstats b{font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1}
 .hstats b small{font-size:14px;font-weight:600;color:var(--muted-foreground);margin-left:4px}
@@ -1750,9 +1791,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .hrun .v{text-align:right}
 .hrun .v small{font-size:12px;color:var(--muted-foreground);margin-left:3px}
 .hempty{padding:24px 0;text-align:center}
-.more > span{font-size:14px;font-weight:600;color:var(--muted-foreground);margin-right:6px}
-.more .pill{height:48px;padding:0 18px;font-size:16px}
-.more .pill[aria-pressed="true"]{background:var(--secondary)}
 
 /* ---------- Run ---------- */
 .run{gap:14px}
@@ -1780,7 +1818,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .goalline span{font-size:17px;color:var(--muted-foreground);white-space:nowrap}
 .goalline span b{color:var(--foreground);font-weight:600}
 .cool .row .pill{height:52px;padding:0 22px;font-size:17px}
-.go .goalbtn{margin-left:auto;height:52px;padding:0 20px;font-size:17px}
+.go .goalbtn{height:52px;padding:0 20px;font-size:17px}
 .go .goalbtn .ico{width:20px;height:20px}
 .goalsheet .seg{margin:8px 0 4px}
 .goalnote{margin:14px 0 0;font-size:16px;color:var(--muted-foreground)}
@@ -1912,6 +1950,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .no-flexgap .sheethead > * + *{margin-left:16px}
 .no-flexgap .profile > i + i{margin-left:4px}
 .no-flexgap .goalline > * + *{margin-left:16px}
+.no-flexgap .rail > * + *,.no-flexgap .wcards > * + *{margin-left:16px}
+.no-flexgap .goside > * + *{margin-top:10px}
+.no-flexgap .wkbody > * + *{margin-top:14px}
+.no-flexgap .wtext > * + *{margin-top:8px}
+.no-flexgap .wkbig > * + *{margin-left:10px}
+.no-flexgap .wkrow > * + *{margin-left:12px}
+.no-flexgap .wkrow .t > * + *{margin-top:6px}
+.no-flexgap .who > * + *{margin-left:8px}
+.no-flexgap .histhead > * + *{margin-left:16px}
 .no-flexgap .sleep .dialog > * + *{margin-top:22px}
 .no-flexgap .sleep .hero > * + *{margin-top:4px}
 .no-flexgap .phonesheet > * + *{margin-top:22px}
@@ -2000,7 +2047,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .app[data-photo] .screen{z-index:1}
 .app[data-photo] .home{color:var(--foreground)}   /* re-read in Home's own (dark) theme, or text inherits the page's light colour */
 .app[data-photo] .home .day{color:var(--foreground)}
-.app[data-photo] .home .hgrid{flex:0 0 auto;margin-top:auto}
+.app[data-photo] .home .rail{flex:0 0 auto;margin-top:auto}
 .app[data-photo] .home .card{gap:14px;padding:24px 28px}
 .app[data-photo] .home .card h1{font-size:clamp(40px,6vh,52px)}
 .app[data-photo] .home .card h2{font-size:clamp(26px,4vh,32px)}
@@ -2012,13 +2059,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .app[data-photo] .home .profile i.easy{background:linear-gradient(var(--scrim),var(--scrim))}
 .app[data-photo] .home .profile i.hot{background:var(--cta-fill)}
 .app[data-photo] .home .panel{background-color:transparent;background-repeat:no-repeat;box-shadow:var(--shadow-glass)}
-.app[data-photo] .home .seg.well,.app[data-photo] .home .badge{background:linear-gradient(var(--scrim),var(--scrim))}
+.app[data-photo] .home .seg.well,.app[data-photo] .home .badge,.app[data-photo] .home .wkdays i,.app[data-photo] .home .rail .bar.well{background:linear-gradient(var(--scrim),var(--scrim))}
+.app[data-photo] .home .wkdays .ran i{background:var(--cta-fill)}
+.app[data-photo] .home .wkbig b{font-size:clamp(40px,6vh,52px)}
 
 @media (max-width:900px){
   body{overflow:auto}
   .app{height:auto;min-height:100%}
   .screen{position:relative;min-height:100vh}
-  .hgrid{grid-template-columns:1fr}
   .mid{grid-template-columns:110px minmax(0,1fr) 140px;gap:10px}
   .col .round{width:72px;height:72px}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}
@@ -2047,10 +2095,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
       </div>
     </div>
 
-    <div class="hgrid">
-      <div class="panel card">
+    <div class="rail" id="rail" aria-label="Workouts">
+      <div class="panel card jr" id="jrCard">
         <span class="eyebrow">Quick start</span>
-        <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="wtext">
           <h1 id="qsTitle">Just run</h1>
           <p id="qsLine">Starts at a walk. Set the pace as you go.</p>
         </div>
@@ -2060,29 +2108,25 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
             <svg width="152" height="152" viewBox="0 0 152 152" aria-hidden="true"><circle class="track" cx="76" cy="76" r="70"></circle><circle class="arc" id="qsArc" cx="76" cy="76" r="70"></circle></svg>
             <button class="startdisc cta" id="qsStart" type="button" aria-label="Start quick run"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
-          <div><b>Start</b><span id="qsSub">3, 2, 1, then 3.0 mph</span></div>
-          <button class="pill raised goalbtn" id="qsGoal" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span id="qsGoalText">Goal</span></button>
+          <div class="gotext"><b>Start</b><span id="qsSub">3, 2, 1, then 3.0 mph</span></div>
+          <div class="goside">
+            <button class="pill raised goalbtn" id="qsGoal" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span id="qsGoalText">Goal</span></button>
+            <button class="pill raised goalbtn" id="qsRace" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Race</span></button>
+          </div>
         </div>
       </div>
 
-      <div class="panel card">
-        <div class="whead"><span class="eyebrow" id="wEyebrow">Last workout</span><button class="pill raised" id="wAdjust" type="button" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>Adjust</button></div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <h2 id="wName">Intervals</h2>
-          <p id="wSummary">25 min · 6 × 7.0 mph at 1%</p>
-        </div>
-        <div class="profile" id="wProfile" role="img" aria-label="Workout profile"></div>
-        <div class="stats" id="wStats">
-          <div class="stat"><span class="eyebrow">Last time</span><b class="tnum" id="wDist">2.9<small>mi</small></b></div>
-          <div class="stat"><span class="eyebrow">Avg pace</span><b class="tnum" id="wPace">8:37<small>/mi</small></b></div>
-        </div>
-        <div style="margin-top:auto"><button class="pill lg raised" id="wStart" type="button" style="width:100%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg><span id="wStartText">Repeat workout</span></button></div>
+      <div class="panel card wk" id="wkCard">
+        <span class="eyebrow" id="wkEyebrow">This week</span>
+        <div class="wkbody" id="wkBody"></div>
+        <div style="margin-top:auto"><button class="pill lg raised" id="histBtn" type="button" style="width:100%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg><span id="histBtnText">History</span></button></div>
       </div>
+
+      <div class="wcards" id="wCards"></div>
     </div>
 
     <div class="homefoot">
-      <div class="more" id="more"><span>More</span></div>
-      <button class="pill raised" id="histBtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg><span id="histBtnText">History</span></button>
+      <div class="who" id="who" aria-label="Who's running"></div>
     </div>
   </section>
 
@@ -2128,9 +2172,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
               <path class="t-line" d="M200 -3 H560 A203 203 0 0 1 560 403 H200 A203 203 0 0 1 200 -3 Z"></path>
               <path class="t-line" d="M200 43 H560 A157 157 0 0 1 560 357 H200 A157 157 0 0 1 200 43 Z"></path>
               <g id="lapTicks"></g>
-              <path class="t-glow" id="lapGlow" d="M380 380 H200 A180 180 0 0 1 200 20 H560 A180 180 0 0 1 560 380 H380"></path>
-              <path class="t-done" id="lapDone" d="M380 380 H200 A180 180 0 0 1 200 20 H560 A180 180 0 0 1 560 380 H380"></path>
+              <path class="t-glow" id="lapGlow" d="M380 380 H560 A180 180 0 0 0 560 20 H200 A180 180 0 0 0 200 380 H380"></path>
+              <path class="t-done" id="lapDone" d="M380 380 H560 A180 180 0 0 0 560 20 H200 A180 180 0 0 0 200 380 H380"></path>
               <line class="t-start" x1="380" y1="355" x2="380" y2="405"></line>
+              <circle class="t-ghost" id="ghostDot" r="13" cx="380" cy="380" style="display:none"></circle>
               <circle class="t-halo" id="runnerHalo" r="28" cx="380" cy="380"></circle>
               <circle class="t-ring" id="runnerRing" r="17" cx="380" cy="380"></circle>
               <circle class="t-runner" id="runner" r="10" cx="380" cy="380"></circle>
@@ -2218,7 +2263,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
       <h2 id="setTitle">Settings</h2>
       <div class="rows">
         <div class="srow"><div class="t"><b>Heart rate</b><span id="setHr">Not connected</span></div><button class="pill raised" id="setHrBtn" type="button">Connect</button></div>
-        <div class="srow"><div class="t"><b>You</b><span id="setMe">Weight not set · calories use 176 lb</span></div><button class="pill raised" id="setMeBtn" type="button">Edit</button></div>
+        <div class="srow"><div class="t"><b>Runner</b><span id="setMe">Weight not set · calories use 176 lb</span></div><button class="pill raised" id="setMeBtn" type="button">Edit</button></div>
         <div class="srow" id="gymRow" hidden><div class="t"><b>Home Assistant</b><span>For Gym lights and the TV remote. Address and port, like 192.168.1.20:8123</span></div>
           <div class="btns" style="flex-wrap:nowrap;flex:none"><input class="cb-input" id="haAddr" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.20:8123" style="width:190px"><button class="pill raised" id="haTest" type="button">Try it</button></div></div>
         <div class="srow" id="camRow" hidden><div class="t"><b>Cameras</b><span id="camText">Sign in to Home Assistant to see your Ring cameras here.</span></div><button class="pill raised" id="camSignBtn" type="button">Sign in</button></div>
@@ -2261,23 +2306,26 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
     </div>
   </div>
 
-  <!-- You: weight and age for calories, and the distance calibration -->
+  <!-- A runner (1.15.0; it was You): name, weight for calories, a weekly goal. The distance calibration is the belt's, for everyone. -->
   <div class="overlay" id="meSheet" hidden>
     <div class="panel dialog wide" role="dialog" aria-modal="true" aria-labelledby="meTitle" data-density="touch">
-      <h2 id="meTitle">You</h2>
+      <h2 id="meTitle">Runner</h2>
       <div class="rows">
+        <div class="srow"><div class="t"><b>Name</b><span>On Home, History and each run.</span></div><input class="cb-input" id="meName" type="text" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Sam" style="width:220px"></div>
         <div class="srow"><div class="t"><b>Weight</b><span>Calories scale with it.</span></div><div class="stepper"><button class="round raised" id="wtDown" type="button" aria-label="Lower weight"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b class="tnum" id="wtVal">176</b><button class="round raised" id="wtUp" type="button" aria-label="Raise weight"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div></div>
+        <div class="srow"><div class="t"><b>Weekly goal</b><span>Runs a week, Monday to Sunday.</span></div><div class="stepper"><button class="round raised" id="wgDown" type="button" aria-label="Fewer runs a week"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b class="tnum" id="wgVal">4</b><button class="round raised" id="wgUp" type="button" aria-label="More runs a week"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div></div>
         <div class="srow"><div class="t"><b>Distance</b><span id="calText">As the treadmill reports it.</span></div><div class="stepper"><button class="round raised" id="calDown" type="button" aria-label="Lower distance calibration"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b class="tnum" id="calVal">0%</b><button class="round raised" id="calUp" type="button" aria-label="Raise distance calibration"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div></div>
       </div>
-      <p class="keys">To check distance: put a strip of tape across the belt, measure the belt's full length (or look it up: the Commercial 1250's belt is in the manual), then walk at 3.0 mph and count the times the tape passes in one minute. Belt length × passes is the real distance; compare it with 3.0 mph (80.5 m, or 264 ft, a minute) and set the difference here.</p>
-      <div class="actions one"><button class="pill lg raised" id="meDone" type="button">Done</button></div>
+      <p class="keys">Distance is the belt's, so it's the same for every runner. To check it: put a strip of tape across the belt, measure the belt's full length (or look it up: the Commercial 1250's belt is in the manual), then walk at 3.0 mph and count the times the tape passes in one minute. Belt length × passes is the real distance; compare it with 3.0 mph (80.5 m, or 264 ft, a minute) and set the difference here.</p>
+      <div class="actions" id="meActions"><button class="pill lg ghost" id="meRemove" type="button">Remove runner</button><button class="pill lg raised" id="meDone" type="button">Done</button></div>
     </div>
   </div>
 
   <!-- History: every run kept on the console (deck.history) -->
   <div class="overlay" id="histSheet" hidden>
     <div class="panel dialog hist" role="dialog" aria-modal="true" aria-labelledby="histTitle" data-density="touch">
-      <h2 id="histTitle">History</h2>
+      <div class="histhead"><h2 id="histTitle">History</h2><div class="seg well" id="hSeg" role="radiogroup" aria-label="Chart by"></div></div>
+      <div id="hChart"></div>
       <div class="hstats" id="hStats"></div>
       <div class="hsection"><span class="eyebrow">Personal bests</span><div class="hbests" id="hBests"></div></div>
       <div class="hsection"><span class="eyebrow">Runs</span><div class="hlist" id="hList"></div></div>
@@ -2345,15 +2393,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
       <div class="actions"><button class="pill lg raised" id="phoneCtlNo" type="button">Not now</button><button class="pill lg cta" id="phoneCtlYes" type="button">Allow</button></div>
     </div>
   </div>
-  <div class="overlay" id="phoneList" hidden>
-    <div class="panel dialog wide phonesheet" role="dialog" aria-modal="true" aria-labelledby="phoneListTitle" data-density="touch">
-      <h2 id="phoneListTitle">My workouts</h2>
-      <p>Built on your phone. Pick one, then start it here.</p>
-      <div id="phoneRows"></div>
-      <div class="actions one"><button class="pill lg raised" id="phoneListDone" type="button">Done</button></div>
-    </div>
-  </div>
-
   <!-- Adjust Intervals: reps, run and recover speed and length, incline, warm-up and cool-down (deck.intervals) -->
   <div class="overlay bottom" id="ivSheet" hidden>
     <div class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="ivTitle" data-density="touch">
@@ -2372,6 +2411,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
       <div class="seg well" id="goalSeg" role="radiogroup" aria-label="Goal"></div>
       <div class="ivgrid" id="goalGrid"></div>
       <p class="goalnote" id="goalNote"></p>
+    </div>
+  </div>
+
+  <!-- Race a run (1.15.0): a quick start against one of your saved runs, over its distance -->
+  <div class="overlay bottom" id="raceSheet" hidden>
+    <div class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="raceTitle" data-density="touch">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheethead"><h2 id="raceTitle" style="flex:none">Race a run</h2><p class="ivsum" id="raceSum">First to the distance wins.</p><button class="pill raised" id="raceDone" type="button">Cancel</button></div>
+      <div class="rows" id="raceRows"></div>
+      <p class="goalnote" id="raceNote"></p>
     </div>
   </div>
 
@@ -3023,6 +3072,23 @@ const S = {
 const quick = () => QUICK.find(q => q.id === S.quick) || QUICK[0];
 const quickMph = () => clamp(quick().mph, SPEED_MIN, SPEED_MAX);
 const quickName = () => quick().name || PROGRAMS.free.name;   // 'Just run' unless the quick start has a name
+const runName = () => PROGRAMS[S.prog].segs.length ? PROGRAMS[S.prog].name : S.race ? 'Race' : quickName();
+
+/* ---------- Runners (1.15.0): who's on the belt ----------
+   deck.runners is [{ id, name, lb, weekGoal }] and deck.runner the one picked on Home. Each run carries `who`;
+   runs from before this (no `who`) are the first runner's, 'r1'. Weight (for calories), the weekly goal, History,
+   bests and the week on Home are per runner. The distance calibration is the belt's, so it's shared. The first
+   runner in the list is the one whose runs go on to Apple Fitness (`fit` on the run; the site holds the rest back). */
+const RUN_MAX = 4;
+const RUNNERS = (() => { let l = null; try{ l = JSON.parse(store.get('deck.runners') || 'null'); }catch(_){}
+  if(!Array.isArray(l) || !l.length) l = [{ id:'r1', name:'Runner 1', lb:parseFloat(store.get('deck.weightLb')) || 0, weekGoal:4 }];
+  return l; })();
+let runnerId = store.get('deck.runner') || '';
+if(!RUNNERS.some(r => r.id === runnerId)) runnerId = RUNNERS[0].id;
+const me = () => RUNNERS.find(r => r.id === runnerId) || RUNNERS[0];
+const whoOf = r => r.who || 'r1';
+function saveRunners(){ store.set('deck.runners', JSON.stringify(RUNNERS)); store.set('deck.runner', runnerId); }
+const initial = n => (String(n || '').trim().charAt(0) || '?').toUpperCase();
 
 /* ---------- demo driver ---------- */
 const Demo = { setSpeed(k){ S.tKph = k; }, setIncline(i){ S.tInc = i; }, start(){}, pause(){ S.tKph = 0; }, stop(){ S.tKph = 0; S.tInc = 0; } };
@@ -3208,22 +3274,28 @@ const drv = () => S.driver === 'ftms' ? FTMS : S.driver === 'native' ? Native : 
 
 /* ---------- session ---------- */
 function resetSession(){
-  Object.assign(S, { runId:0, state:'idle', board0:null, board1:null, distM:0, climbM:0, elapsed:0, kcal:0, progT:0, progDist:0, segIdx:-1, segI:0, segT:0, segFrom:0, tKph:0, tInc:0, hr:null, hrSum:0, hrN:0, devDist:null, devElapsed:null, devKcal:null, devHr:null, resumeKph:0, trace:[], zoneT:[0,0,0,0,0], nextSample:0, goal:null, goalHit:false, cool:null });
+  Object.assign(S, { runId:0, state:'idle', board0:null, board1:null, distM:0, climbM:0, elapsed:0, kcal:0, progT:0, progDist:0, segIdx:-1, segI:0, segT:0, segFrom:0, tKph:0, tInc:0, hr:null, hrSum:0, hrN:0, devDist:null, devElapsed:null, devKcal:null, devHr:null, resumeKph:0, trace:[], zoneT:[0,0,0,0,0], nextSample:0, goal:null, goalHit:false, cool:null, race:null });
   dropDoneChart();
   if(S.driver === 'demo'){ S.kph = 0; S.incline = 0; }
 }
 let wake = null;
 async function holdScreen(on){ try{ if(on && navigator.wakeLock && !wake){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } if(!on && wake){ await wake.release(); wake = null; } }catch(_){} }
 function begin(prog, from){
+  const race = raceNext; raceNext = null;   // set by the race sheet for this one start
   if(!canMove()) return;
   // From Home: 3, 2, 1, then the belt starts. From a phone it's 5: whoever tapped may still have to step on.
   resetSession(); S.prog = prog;
   const p = PROGRAMS[prog];
-  // A quick start carries the goal set on Home (programs end on their own).
-  if(!p.segs.length && GOAL.kind !== 'none') S.goal = { kind:GOAL.kind, value:GOAL.kind === 'time' ? GOAL.min*60 : GOAL.mi, cool:GOAL.cool };
+  // A race is a quick start over the saved run's distance. Otherwise a quick start carries the goal set on Home
+  // (programs end on their own).
+  if(race && !p.segs.length){ S.race = race; S.goal = { kind:'dist', value:race.miles, cool:GOAL.cool }; }
+  else if(!p.segs.length && GOAL.kind !== 'none') S.goal = { kind:GOAL.kind, value:GOAL.kind === 'time' ? GOAL.min*60 : GOAL.mi, cool:GOAL.cool };
   const first = p.segs.length ? clamp(p.segs[0].mph, SPEED_MIN, SPEED_MAX) : quickMph();
   const firstInc = p.segs.length ? 0 : clamp(quick().inc || 0, INC_MIN, INC_MAX);
-  countThen(from === 'phone' ? PHONE_COUNT : 3, (from === 'phone' ? 'Started from your phone. ' : '') + 'Then ' + first.toFixed(1) + ' mph' + (firstInc ? ' at ' + firstInc + '%' : ''), start, from === 'phone');
+  // With more than one runner the countdown says whose run it is: it's the last chance to see it's the wrong one.
+  const line = [RUNNERS.length > 1 && me().name, from === 'phone' && 'Started from your phone', S.race && 'Race over ' + S.race.miles.toFixed(2) + ' mi',
+    'then ' + first.toFixed(1) + ' mph' + (firstInc ? ' at ' + firstInc + '%' : '')].filter(Boolean).join(' · ');
+  countThen(from === 'phone' ? PHONE_COUNT : 3, line.charAt(0).toUpperCase() + line.slice(1), start, from === 'phone');
 }
 function countThen(n, line, then, fromPhone){
   // Someone here may not know it's coming, so one from the phone is hard to miss, with its Cancel easy to hit.
@@ -3262,14 +3334,13 @@ function finish(stopped){
   if(PROGRAMS[S.prog].segs.length && sum.secs > 60 && !TOUR){
     store.set('deck.lastProg', S.prog); S.pick = S.prog;
     if(PHONE.next && S.prog === phoneKey(PHONE.next)) phoneSetNext('');   // it's been run: nothing's waiting now
-    store.set('deck.last.' + S.prog, JSON.stringify({ at:Date.now(), miles:sum.miles, pace:sum.pace }));
   }
   const lastT = S.trace.length ? S.trace[S.trace.length - 1].t : -1;
   if(S.elapsed - lastT >= 2) sample(currentHr());
   const bests = recordRun(sum);
-  const goalWord = S.goalHit ? 'Goal reached · ' + goalLabel(S.goal) : '';
+  const goalWord = S.race ? (sum.secs >= 60 ? raceWord() : '') : S.goalHit ? 'Goal reached · ' + goalLabel(S.goal) : '';
   setText('dEyebrow', bests.length ? (goalWord ? goalWord + ' · ' : '') + 'New best · ' + bests.join(', ') : goalWord || (stopped ? 'Workout ended' : 'Workout complete'));
-  setText('dTitle', PROGRAMS[S.prog].segs.length ? PROGRAMS[S.prog].name : quickName());
+  setText('dTitle', runName());
   setText('dElapsed', fmtTime(sum.secs));
   setText('dDist', sum.miles.toFixed(2));
   setText('dPace', sum.pace ? fmtTime(sum.pace) : '--:--');
@@ -3286,6 +3357,7 @@ function finish(stopped){
 const HIST_KEY = 'deck.history', HIST_MAX = 1000, TRACE_KEEP = 60;
 function loadHist(){ try{ const h = JSON.parse(store.get(HIST_KEY) || '[]'); return Array.isArray(h) ? h : []; }catch(_){ return []; } }
 function saveHist(h){ store.set(HIST_KEY, JSON.stringify(h)); }
+const myHist = id => loadHist().filter(r => whoOf(r) === (id || runnerId));   // newest first
 const BESTS = [
   { key:'miles', label:'Longest run', val:r => r.miles, fmt:v => v.toFixed(2) + ' mi' },
   { key:'secs', label:'Longest time', val:r => r.secs, fmt:v => fmtTime(v) },
@@ -3301,7 +3373,9 @@ function bestsOf(h){
 /** The run so far as History keeps it (also what's saved while running, in case the app goes down). */
 function runRecord(sum){
   const hrs = S.trace.map(t => t.hr).filter(Boolean);
-  return { id:S.runId || Date.now(), at:Date.now(), prog:S.prog, name:PROGRAMS[S.prog].segs.length ? PROGRAMS[S.prog].name : quickName(),
+  const rr = S.race && S.race.result;
+  return { id:S.runId || Date.now(), at:Date.now(), prog:S.prog, name:runName(), who:runnerId, whoName:me().name, fit:runnerId === RUNNERS[0].id,
+    race:S.race ? { vs:S.race.id, what:S.race.what, miles:S.race.miles, secs:S.race.secs, won:rr ? rr.gap > 0 : null, gap:rr ? Math.round(rr.gap) : null } : null,
     secs:Math.round(sum.secs), miles:Math.round(sum.miles*1000)/1000, pace:Math.round(sum.pace), climbFt:Math.round(S.climbM*3.28084),
     hr:sum.hr || 0, peakHr:hrs.length ? Math.max(...hrs) : 0, kcal:Math.round(S.devKcal ?? S.kcal), est:S.devKcal == null,
     zoneT:S.zoneT.map(Math.round), trace:S.trace.slice(), weightLb:Math.round(ME.lb || 176), distCal:ME.distCal,
@@ -3312,12 +3386,15 @@ function recordRun(sum){
   store.set('deck.inflight', '');
   if(sum.secs < 60) return [];
   if(S.driver === 'demo' && !/[?&]record\b/.test(location.search)) return [];
-  const h = loadHist().filter(r => String(r.id) !== String(S.runId)), before = bestsOf(h);
+  const h = loadHist().filter(r => String(r.id) !== String(S.runId)), before = bestsOf(h.filter(r => whoOf(r) === runnerId));
   const run = runRecord(sum);
   const beat = BESTS.filter(b => { const v = b.val(run), old = before[b.key]; return v != null && old && v > old.v; }).map(b => b.label.toLowerCase());
   h.unshift(run);
   h.length = Math.min(h.length, HIST_MAX);
-  h.forEach((r, i) => { if(i >= TRACE_KEEP) delete r.trace; });
+  // The newest 60 keep their run over time, and so does each runner's fastest and farthest: those are raced against.
+  const keep = new Set();
+  RUNNERS.forEach(w => { const b = bestsOf(h.filter(r => whoOf(r) === w.id)); ['miles', 'pace'].forEach(k => { if(b[k]) keep.add(String(b[k].run.id)); }); });
+  h.forEach((r, i) => { if(i >= TRACE_KEEP && !keep.has(String(r.id))) delete r.trace; });
   saveHist(h);
   syncRuns();
   return beat;
@@ -3347,16 +3424,31 @@ function streakOf(h){
   let n = 0; while(days.has(dayKey(d))){ n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-function paintHistBtn(){
-  const h = loadHist(), wk = weekStart(Date.now()), n = h.filter(r => r.at >= wk).length;
-  setText('histBtnText', n ? 'History · ' + n + (n === 1 ? ' run' : ' runs') + ' this week' : 'History');
+/* History (1.15.0): the picked runner's runs, with miles charted by day, week or month. */
+let histView = store.get('deck.histView') || 'weeks', histChart = null;
+function histBuckets(h, view){
+  const out = [], now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if(view === 'days') for(let i = 13; i >= 0; i--){ const a = new Date(day0); a.setDate(a.getDate() - i); const b = new Date(a); b.setDate(b.getDate() + 1); out.push({ from:+a, to:+b, label:'SMTWTFS'.charAt(a.getDay()) + ' ' + a.getDate() }); }
+  else if(view === 'weeks') for(let i = 11; i >= 0; i--){ const a = new Date(weekStart(+now)); a.setDate(a.getDate() - 7*i); const b = new Date(a); b.setDate(b.getDate() + 7); out.push({ from:+a, to:+b, label:a.toLocaleDateString([], { month:'short', day:'numeric' }) }); }
+  else for(let i = 11; i >= 0; i--){ const a = new Date(now.getFullYear(), now.getMonth() - i, 1), b = new Date(now.getFullYear(), now.getMonth() - i + 1, 1); out.push({ from:+a, to:+b, label:a.toLocaleDateString([], { month:'short' }) + (a.getMonth() ? '' : ' ' + String(a.getFullYear()).slice(2)) }); }
+  out.forEach(k => { k.miles = Math.round(h.filter(r => r.at >= k.from && r.at < k.to).reduce((a, r) => a + r.miles, 0)*100)/100; });
+  return out;
 }
+function drawHistChart(){
+  if(histChart){ histChart.destroy(); histChart = null; }
+  if(!(window.Cabin && Cabin.chart)) return;
+  histChart = Cabin.chart($('hChart'), { data:histBuckets(myHist(), histView), x:'label', xType:'category', type:'bar', unit:'mi', digits:1, height:170,
+    label:'Miles by ' + (histView === 'days' ? 'day, the last two weeks' : histView === 'weeks' ? 'week, the last twelve' : 'month, the last twelve'), series:[{ key:'miles', label:'Miles', slot:1 }] });
+}
+seg('hSeg', [{ value:'days', label:'Days' }, { value:'weeks', label:'Weeks' }, { value:'months', label:'Months' }], histView, v => { histView = v; store.set('deck.histView', v); drawHistChart(); });
 function openHistory(){
-  const h = loadHist(), wk = weekStart(Date.now()), week = h.filter(r => r.at >= wk);
-  const miles = week.reduce((a, r) => a + r.miles, 0), secs = week.reduce((a, r) => a + r.secs, 0), streak = streakOf(h);
+  const h = myHist(), now = new Date(), wk = weekStart(+now), week = h.filter(r => r.at >= wk), streak = streakOf(h), goal = me().weekGoal || 4;
+  const since = t => h.filter(r => r.at >= t).reduce((a, r) => a + r.miles, 0);
+  setText('histTitle', RUNNERS.length > 1 ? 'History · ' + me().name : 'History');
   setHTML('hStats', [
-    [String(week.length), 'Runs this week'], [miles.toFixed(1) + '<small>mi</small>', 'Miles this week'],
-    [fmtTime(secs), 'Time this week'], [streak + '<small>' + (streak === 1 ? 'day' : 'days') + '</small>', 'Streak'],
+    [week.length + '<small>of ' + goal + '</small>', 'Runs this week'], [since(wk).toFixed(1) + '<small>mi</small>', 'This week'],
+    [since(+new Date(now.getFullYear(), now.getMonth(), 1)).toFixed(1) + '<small>mi</small>', 'This month'], [since(+new Date(now.getFullYear(), 0, 1)).toFixed(1) + '<small>mi</small>', 'This year'],
+    [streak + '<small>' + (streak === 1 ? 'day' : 'days') + '</small>', 'Streak'],
   ].map(([v, l]) => `<div><b class="tnum">${v}</b><span class="eyebrow">${l}</span></div>`).join(''));
   const b = bestsOf(h);
   setHTML('hBests', BESTS.map(x => { const top = b[x.key];
@@ -3367,6 +3459,7 @@ function openHistory(){
       + `<span class="v tnum">${r.pace ? fmtTime(r.pace) : '--:--'}<small>/mi</small></span><span class="v tnum">${r.hr || '--'}<small>bpm</small></span></button>`).join('')
     : '<p class="hempty">No runs yet. Every run of a minute or more lands here.</p>');
   openSheet('histSheet');
+  drawHistChart();
 }
 /** A past run in the Done summary, over Home. Done goes back to History. */
 function openRun(id){
@@ -3452,7 +3545,7 @@ function toast(html, withHelp, stay){
 $('toastClose').addEventListener('click', () => $('toast').hidden = true);
 
 /* ---------- sheets ---------- */
-const SHEETS = ['settings', 'upSheet', 'hrSheet', 'help', 'diagSheet', 'tvSheet', 'histSheet', 'meSheet', 'camSheet', 'camLive', 'ivSheet', 'goalSheet', 'safetySheet', 'phoneSheet', 'phoneList', 'phoneCtlSheet'];
+const SHEETS = ['settings', 'upSheet', 'hrSheet', 'help', 'diagSheet', 'tvSheet', 'histSheet', 'meSheet', 'camSheet', 'camLive', 'ivSheet', 'goalSheet', 'raceSheet', 'safetySheet', 'phoneSheet', 'phoneCtlSheet'];
 function openSheet(id){ SHEETS.forEach(s => show(s, s === id)); const b = $(id).querySelector('button'); if(b) b.focus({ preventScroll:true }); }
 function closeSheets(){ SHEETS.forEach(s => show(s, false)); unscroll(); }
 // The page never scrolls, but Android's keyboard (and focusing a field) can push the whole screen up inside
@@ -3988,11 +4081,12 @@ function applyPhoto(){
 }
 function placeFrost(on){
   // Line the blurred twin up behind each card: same size as the app, offset by the card's position.
-  const app = $('app'), W = app.offsetWidth, H = app.offsetHeight;
+  const app = $('app'), rail = $('rail'), W = app.offsetWidth, H = app.offsetHeight;
   $('home').querySelectorAll('.panel').forEach(el => {
     if(!on){ el.style.backgroundImage = el.style.backgroundSize = el.style.backgroundPosition = ''; return; }
     let x = 0, y = 0, n = el;
     while(n && n !== app){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    if(rail.contains(el)) x -= rail.scrollLeft;   // the card row scrolls; offsets don't know
     el.style.backgroundImage = 'linear-gradient(var(--scrim),var(--scrim)), url(bg/' + photoName + '-blur.webp)';
     el.style.backgroundSize = 'auto, ' + W + 'px ' + H + 'px';
     el.style.backgroundPosition = '0 0, ' + (-x) + 'px ' + (-y) + 'px';
@@ -4101,22 +4195,56 @@ $('hrForgetBtn').addEventListener('click', () => {
   Object.assign(HR, { bpm:null, name:'', state:'idle', message:'' }); $('hrList').innerHTML = ''; paintHr();
 });
 /* You: weight for calories, and a distance calibration (percent). */
-const ME = { lb:parseFloat(store.get('deck.weightLb')) || 0, distCal:parseFloat(store.get('deck.distCal')) || 0 };
+const ME = { distCal:parseFloat(store.get('deck.distCal')) || 0 };
+Object.defineProperty(ME, 'lb', { get(){ return me().lb || 0; }, set(v){ me().lb = v; saveRunners(); } });   // the picked runner's
 Object.defineProperty(ME, 'kg', { get(){ return (ME.lb || 176)*0.4536; } });
+let meFrom = 'settings', meArmed = false;
 function paintMe(){
+  const r = me(), goal = r.weekGoal || 4;
+  if(document.activeElement !== $('meName')) $('meName').value = r.name;
   setText('wtVal', Math.round(ME.lb || 176) + ' lb');
+  setText('wgVal', String(goal));
   setText('calVal', (ME.distCal > 0 ? '+' : '') + ME.distCal.toFixed(1) + '%');
   setText('calText', ME.distCal ? 'Distance counts ' + Math.abs(ME.distCal).toFixed(1) + '% ' + (ME.distCal > 0 ? 'more' : 'less') + ' than the set speed gives.' : 'As the set speed gives it.');
-  setText('setMe', ME.lb ? Math.round(ME.lb) + ' lb' + (ME.distCal ? ' · distance ' + (ME.distCal > 0 ? '+' : '') + ME.distCal.toFixed(1) + '%' : '') : 'Weight not set · calories use 176 lb');
+  setText('setMe', r.name + ' · ' + (ME.lb ? Math.round(ME.lb) + ' lb' : 'weight not set, calories use 176 lb') + ' · ' + goal + (goal === 1 ? ' run' : ' runs') + ' a week');
+  meArmed = false; setText('meRemove', 'Remove runner');
+  $('meRemove').hidden = RUNNERS.length < 2; $('meActions').classList.toggle('one', RUNNERS.length < 2);
 }
-function setWeight(v){ ME.lb = clamp(Math.round(v), 70, 400); store.set('deck.weightLb', String(ME.lb)); paintMe(); }
+function setWeight(v){ ME.lb = clamp(Math.round(v), 70, 400); paintMe(); }
 function setCal(v){ ME.distCal = clamp(Math.round(v*2)/2, -10, 10); store.set('deck.distCal', String(ME.distCal)); paintMe(); }
+function setWeekGoal(v){ me().weekGoal = clamp(Math.round(v), 1, 14); saveRunners(); paintMe(); paintHome(); }
 holdRepeat('wtDown', () => setWeight((ME.lb || 176) - 1));
 holdRepeat('wtUp', () => setWeight((ME.lb || 176) + 1));
 holdRepeat('calDown', () => setCal(ME.distCal - 0.5));
 holdRepeat('calUp', () => setCal(ME.distCal + 0.5));
-$('setMeBtn').addEventListener('click', () => { paintMe(); openSheet('meSheet'); });
-$('meDone').addEventListener('click', () => { paintSettings(); openSheet('settings'); });
+$('wgDown').addEventListener('click', () => setWeekGoal((me().weekGoal || 4) - 1));
+$('wgUp').addEventListener('click', () => setWeekGoal((me().weekGoal || 4) + 1));
+$('meName').addEventListener('input', () => { const v = $('meName').value.replace(/\s+/g, ' ').trim().slice(0, 16); if(v){ me().name = v; saveRunners(); paintHome(); } });
+function openMe(from){ meFrom = from; paintMe(); openSheet('meSheet'); }
+$('setMeBtn').addEventListener('click', () => openMe('settings'));
+$('meDone').addEventListener('click', () => { paintHome(); if(meFrom === 'settings'){ paintSettings(); openSheet('settings'); } else closeSheets(); });
+// Removing a runner takes their runs off the console, so it takes two taps and the second says how many.
+$('meRemove').addEventListener('click', () => {
+  if(RUNNERS.length < 2) return;
+  const n = myHist().length;
+  if(!meArmed){ meArmed = true; setText('meRemove', n ? 'Tap again: deletes ' + n + (n === 1 ? ' run' : ' runs') : 'Tap again to remove'); return; }
+  const id = runnerId, name = me().name;
+  saveHist(loadHist().filter(r => whoOf(r) !== id));
+  RUNNERS.splice(RUNNERS.findIndex(r => r.id === id), 1); runnerId = RUNNERS[0].id; saveRunners();
+  closeSheets(); paintMe(); paintHome();
+  toast('<b>' + esc(name) + ' removed.</b>' + (n ? ' Their ' + n + (n === 1 ? ' run is' : ' runs are') + ' off this console.' : ''));
+});
+function addRunner(){
+  if(RUNNERS.length >= RUN_MAX) return;
+  const r = { id:'r' + Date.now().toString(36), name:'Runner ' + (RUNNERS.length + 1), lb:0, weekGoal:4 };
+  RUNNERS.push(r); runnerId = r.id; saveRunners(); paintHome(); openMe('home');
+  const n = $('meName'); n.focus(); n.select();   // the name is the first thing to set
+}
+function pickRunner(id){
+  if(id === runnerId){ openMe('home'); return; }   // a tap on who's already picked edits them
+  if(!RUNNERS.some(r => r.id === id)) return;
+  runnerId = id; saveRunners(); paintMe(); paintHome();
+}
 paintMe();
 function setMax(v){ maxHr = clamp(v, 120, 220); store.set('deck.maxHr', String(maxHr)); paintHr(); }
 $('maxDown').addEventListener('click', () => setMax(maxHr - 1));
@@ -4295,7 +4423,8 @@ function profileBars(p){
   const T = total(p);
   return p.segs.map(s => {
     const e = effort(s), h = max === min ? 76 : 26 + (e - min)/(max - min)*74;
-    const cls = s.ph === 'warm' || s.ph === 'cool' ? 'easy' : e >= max - (max - min)*0.25 ? 'hot' : '';
+    // One steady step has no shape to show: drawn hot it's a block of the button's colour, which reads as a button.
+    const cls = s.ph === 'warm' || s.ph === 'cool' ? 'easy' : max !== min && e >= max - (max - min)*0.25 ? 'hot' : '';
     return `<i class="${cls}" style="flex:${(segSecs(s)/T*100).toFixed(2)} 1 0;height:${h.toFixed(0)}%"></i>`;
   }).join('');
 }
@@ -4319,7 +4448,7 @@ function applyPhone(d){
 function phoneLoad(){ if(!(NATIVE && NATIVE.phoneData)) return; try{ applyPhone(JSON.parse(NATIVE.phoneData())); }catch(_){} }
 function phoneTell(){ if(NATIVE && NATIVE.phoneTell) NATIVE.phoneTell(SPEED_MIN, SPEED_MAX, INC_MIN, INC_MAX, S.state !== 'idle'); }
 function phoneSetNext(id){ PHONE.next = id; if(NATIVE && NATIVE.phoneNext) NATIVE.phoneNext(id); }
-function pickProg(k){ if(PHONE.next && phoneKey(PHONE.next) !== k) phoneSetNext(''); S.pick = k; paintHome(); }
+function pickProg(k){ if(PHONE.next && phoneKey(PHONE.next) !== k) phoneSetNext(''); S.pick = k; paintHome(); const b = $('ws_' + k); if(b) b.closest('.wcard').scrollIntoView({ block:'nearest', inline:'nearest' }); }
 function onPhone(msg){
   const before = PHONE.next;
   applyPhone(msg.data);
@@ -4359,20 +4488,8 @@ function paintPhone(){
   setText('phoneTurn', st.on ? 'Turn all off' : 'Turn on');
   $('phoneTurn').className = st.on ? 'pill lg ghost' : 'pill lg cta';
 }
-function paintPhoneList(){
-  const el = $('phoneRows'); el.textContent = '';
-  PHONE.list.forEach(w => {
-    const p = PROGRAMS[phoneKey(w.id)]; if(!p) return;
-    const r = document.createElement('div'); r.className = 'srow';
-    r.innerHTML = '<div class="t"><b></b><span class="tnum"></span></div><button class="pill raised" type="button">Pick</button>';
-    r.querySelector('b').textContent = w.name; r.querySelector('span').textContent = p.summary;
-    r.querySelector('button').addEventListener('click', () => { phoneSetNext(w.id); closeSheets(); paintHome(); });
-    el.appendChild(r);
-  });
-}
 $('phoneOpen').addEventListener('click', () => { paintPhone(); openSheet('phoneSheet'); });
 $('phoneDone').addEventListener('click', () => openSheet('settings'));
-$('phoneListDone').addEventListener('click', closeSheets);
 $('phoneTurn').addEventListener('click', () => {
   if(!NATIVE) return;
   let st = {}; try{ st = JSON.parse(NATIVE.phoneStatus()); }catch(_){}
@@ -4576,9 +4693,58 @@ function qrSvg(text){
   return '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" aria-hidden="true"><path d="' + d + '"/></svg>';
 }
 
+/* Home (1.15.0): a row of cards that scrolls sideways. Just run, this week, then every workout: the one sent from
+   the phone first, the built-in ones, then the rest of the phone's. */
+const ICON = {
+  adjust:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>',
+  timer:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>',
+  crown:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>',
+  plus:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+};
+function weekOf(id){
+  const h = myHist(id), wk = weekStart(Date.now()), w = h.filter(r => r.at >= wk), days = [0, 0, 0, 0, 0, 0, 0];
+  w.forEach(r => { days[(new Date(r.at).getDay() + 6) % 7] = 1; });   // Monday first
+  return { runs:w.length, miles:w.reduce((a, r) => a + r.miles, 0), secs:w.reduce((a, r) => a + r.secs, 0), streak:streakOf(h), days };
+}
+function paintWeek(){
+  const bar = f => '<div class="bar well"><i class="fill" style="width:' + (100*clamp(f, 0, 1)).toFixed(0) + '%"></i></div>';
+  let html;
+  if(RUNNERS.length === 1){
+    // One runner: this week against the goal, the days run, and the totals.
+    const w = weekOf(runnerId), goal = me().weekGoal || 4, today = (new Date().getDay() + 6) % 7;
+    html = '<div class="wkbig"><b class="tnum">' + w.runs + '</b><span>of ' + goal + (goal === 1 ? ' run' : ' runs') + '</span></div>' + bar(w.runs/goal)
+      + '<div class="wkdays" aria-hidden="true">' + 'MTWTFSS'.split('').map((d, i) => '<span class="' + (w.days[i] ? 'ran' : '') + (i === today ? ' today' : '') + '"><i></i>' + d + '</span>').join('') + '</div>'
+      + '<p class="wkline tnum">' + (w.runs ? w.miles.toFixed(1) + ' mi · ' + fmtTime(w.secs) + (w.streak > 1 ? ' · ' + w.streak + '-day streak' : '') : 'No runs yet this week.') + '</p>';
+  } else {
+    // More than one: side by side. Whoever has run longest this week leads, and it says so in words.
+    const ws = RUNNERS.map(r => ({ r, w:weekOf(r.id) })), top = Math.max(...ws.map(x => x.w.secs));
+    const lead = top > 0 && ws.filter(x => x.w.secs === top).length === 1;
+    html = ws.map(({ r, w }) => { const goal = r.weekGoal || 4;
+      return '<div class="wkrow"><span class="avatar">' + esc(initial(r.name)) + '</span><div class="t"><div class="n"><b>' + esc(r.name) + '</b>'
+        + (lead && w.secs === top ? '<span class="lead">' + ICON.crown + 'Leading</span>' : '') + '</div>' + (RUNNERS.length < 3 ? bar(w.runs/goal) : '')
+        + '<div class="n"><span class="tnum">' + (w.runs ? Math.round(w.secs/60) + ' min · ' + w.miles.toFixed(1) + ' mi' : 'No runs yet') + '</span><span class="tnum">' + w.runs + ' of ' + goal + '</span></div></div></div>'; }).join('');
+  }
+  setHTML('wkBody', html);
+}
+function paintWho(){
+  setHTML('who', RUNNERS.map(r => { const on = r.id === runnerId;
+    return '<button class="pill ' + (on ? 'raised' : 'ghost') + '" type="button" data-who="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? r.name + ', running now. Edit' : 'Switch to ' + r.name) + '"><span class="avatar">' + esc(initial(r.name)) + '</span>' + esc(r.name) + '</button>'; }).join('')
+    + (RUNNERS.length < RUN_MAX ? '<button class="pill ghost add" type="button" data-who="+">' + ICON.plus + 'Add runner</button>' : ''));
+}
+$('who').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if(!b) return; if(b.dataset.who === '+') addRunner(); else pickRunner(b.dataset.who); });
+function workoutCard(k, next){
+  const p = PROGRAMS[k], last = myHist().find(r => r.prog === k) || null;
+  return '<div class="panel card wcard" data-k="' + esc(k) + '">'
+    + '<div class="whead"><span class="eyebrow">' + (next ? 'Up next · from your phone' : last ? 'Last run · ' + esc(dayName(last.at)) : isPhoneKey(k) ? 'From your phone' : 'Workout') + '</span>'
+    + (k === 'intervals' ? '<button class="pill raised" type="button" data-adjust="1">' + ICON.adjust + 'Adjust</button>' : '') + '</div>'
+    + '<div class="wtext"><h2>' + esc(p.name) + '</h2><p>' + esc(p.summary) + '</p></div>'
+    + '<div class="profile" role="img" aria-label="Workout profile">' + profileBars(p) + '</div>'
+    + (last ? '<div class="stats"><div class="stat"><span class="eyebrow">Last time</span><b class="tnum">' + last.miles.toFixed(1) + '<small>mi</small></b></div>'
+      + '<div class="stat"><span class="eyebrow">Avg pace</span><b class="tnum">' + (last.pace ? fmtTime(last.pace) : '--:--') + '<small>/mi</small></b></div></div>' : '')
+    + '<div style="margin-top:auto"><button class="pill lg raised" type="button" id="ws_' + esc(k) + '" data-start="' + esc(k) + '" style="width:100%">' + ICON.timer + '<span>Start workout</span></button></div></div>';
+}
 function paintHome(){
-  paintHistBtn();
-  // A workout sent from the phone is the card until it's run, or something else is picked.
+  // A workout sent from the phone is the first workout card until it's run, or the phone picks another.
   if(PHONE.next && PROGRAMS[phoneKey(PHONE.next)]) S.pick = phoneKey(PHONE.next);
   if(!PROGRAMS[S.pick]) S.pick = 'intervals';   // the phone deleted the one that was here
   // quick start
@@ -4589,38 +4755,23 @@ function paintHome(){
   setText('qsSub', '3, 2, 1, then ' + q.toFixed(1) + ' mph' + (qi ? ' at ' + qi + '%' : ''));
   setText('qsLine', S.quick === 'walk' ? 'Starts at a walk. Set the pace as you go.' : S.quick === 'jog' ? 'Starts at an easy jog. Set the pace as you go.'
     : S.quick === 'incline' ? 'A steep walk: ' + q.toFixed(1) + ' mph at ' + qi + '% incline. Adjust as you go.' : 'Starts at a run. Set the pace as you go.');
-  // last workout, or the one picked under More
-  const p = PROGRAMS[S.pick]; let last = null;
-  try{ last = JSON.parse(store.get('deck.last.' + S.pick) || 'null'); }catch(_){}
-  const isLast = S.pick === (store.get('deck.lastProg') || '');
-  const fromPhone = PHONE.next && S.pick === phoneKey(PHONE.next);
-  setText('wEyebrow', fromPhone ? 'Up next · from your phone' : isLast && last ? 'Last workout · ' + dayName(last.at) : 'Workout');
-  setText('wName', p.name);
-  setText('wSummary', p.summary);
-  setHTML('wProfile', profileBars(p));
-  $('wStats').hidden = !last;
-  if(last){ setHTML('wDist', last.miles.toFixed(1) + '<small>mi</small>'); setHTML('wPace', (last.pace ? fmtTime(last.pace) : '--:--') + '<small>/mi</small>'); }
-  setText('wStartText', isLast && last && !fromPhone ? 'Repeat workout' : 'Start workout');
-  $('wAdjust').hidden = S.pick !== 'intervals';
-  // more
-  const more = $('more'); const key = S.pick + '|' + PHONE.list.length;
-  if(more.__k !== key){
-    more.__k = key;
-    while(more.children.length > 1) more.removeChild(more.lastChild);
-    Object.keys(PROGRAMS).filter(k => k !== 'free' && !isPhoneKey(k)).forEach(k => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'pill ghost';
-      b.textContent = PROGRAMS[k].short; b.setAttribute('aria-pressed', String(k === S.pick));
-      b.addEventListener('click', () => pickProg(k));
-      more.appendChild(b);
-    });
-    if(PHONE.list.length){
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'pill ghost';
-      b.textContent = 'My workouts'; b.setAttribute('aria-pressed', String(isPhoneKey(S.pick)));
-      b.addEventListener('click', () => { paintPhoneList(); openSheet('phoneList'); });
-      more.appendChild(b);
-    }
+  paintWeek(); paintWho();
+  const next = PHONE.next && PROGRAMS[phoneKey(PHONE.next)] ? phoneKey(PHONE.next) : '';
+  const keys = Object.keys(PROGRAMS).filter(k => k !== 'free' && k !== next); if(next) keys.unshift(next);
+  const box = $('wCards'), was = box.__h;
+  setHTML('wCards', keys.map(k => workoutCard(k, k === next)).join(''));
+  if(box.__h !== was){   // new cards: frost them, and space them where there's no flex gap
+    if($('app').hasAttribute('data-photo')) placeFrost(true);
+    if(window.__deckRelayout) window.__deckRelayout();
   }
 }
+$('rail').addEventListener('click', e => {
+  const b = e.target.closest('[data-start],[data-adjust]'); if(!b) return;
+  if(b.dataset.adjust){ paintIv(); openSheet('ivSheet'); } else begin(b.dataset.start);
+});
+// Over a photo each card sits on its own piece of the blurred twin. Lining them up again on every frame of a
+// scroll would repaint every card, so it waits for the row to settle: the blur rides along, then steps into place.
+{ let t = 0; $('rail').addEventListener('scroll', () => { if(!$('app').hasAttribute('data-photo')) return; clearTimeout(t); t = setTimeout(() => placeFrost(true), 90); }, { passive:true }); }
 seg('qsSeg', QUICK.map(q => ({ value:q.id, html:esc(q.label) + '<b class="tnum">' + q.mph.toFixed(1) + '</b>' })), S.quick, v => { S.quick = v; store.set('deck.quick', v); paintHome(); });
 $('qsStart').addEventListener('click', () => begin('free'));
 /* Adjust Intervals */
@@ -4674,6 +4825,7 @@ const goalLabel = g => !g ? '' : g.kind === 'time' ? Math.round(g.value/60) + ' 
 function goalLeft(){ const sum = summary(); return S.goal.kind === 'time' ? S.goal.value - sum.secs : S.goal.value - sum.miles; }
 function reachGoal(){
   S.goalHit = true;
+  if(S.race) S.race.result = { gap:S.race.secs - summary().secs };   // seconds you finished ahead of the saved run (behind, if negative)
   if(!S.goal.cool){ finish(false); return; }
   S.cool = { until:S.elapsed + S.goal.cool*60, len:S.goal.cool*60, kph:S.tKph, inc:S.tInc };
   drv().setSpeed(Math.min(S.tKph || S.kph, COOL_MPH*MPH)); drv().setIncline(0);
@@ -4722,11 +4874,70 @@ function paintGoal(){
   { const gp = $('goalSheet').querySelector('.sheet'); dragToClose(gp, gp); }
   paintGoal();
 })();
-$('wAdjust').addEventListener('click', () => { paintIv(); openSheet('ivSheet'); });
 $('ivDone').addEventListener('click', closeSheets);
 { const ivPanel = $('ivSheet').querySelector('.sheet'); dragToClose(ivPanel, ivPanel); }
 $('ivReset').addEventListener('click', () => { IV = Object.assign({}, IV_DEF); setIv('reps', IV.reps); });
-$('wStart').addEventListener('click', () => begin(S.pick));
+
+/* ---------- Race a run (1.15.0): a quick start against one of your saved runs ----------
+   Home → Just run → Race lists the picked runner's fastest (best pace over a mile or more), farthest and last run.
+   The race is a free run with a distance goal: the saved run's own distance. That run comes along as S.race, a
+   curve of time against distance built from its trace (even pace if the trace is gone), and shows as a second bar
+   and a dashed marker on the lap track. Ahead or behind is in time: when the saved run reached where you are now,
+   less your own time. Reaching the distance settles it; the cool-down and Done follow as for any goal. Nothing
+   about a race moves the belt differently: it starts through begin() and canMove like every quick start. */
+let raceNext = null;
+function ghostOf(r, what){
+  const total = r.miles*MI_M; let pts = [[0, 0]];
+  if(r.trace && r.trace.length >= 3){
+    let d = 0, t0 = 0, v = r.trace[0].mph || 0;
+    r.trace.forEach(p => { if(p.t > t0){ d += v*MPH/3.6*(p.t - t0); pts.push([p.t, d]); t0 = p.t; } v = p.mph || 0; });
+    if(r.secs > t0){ d += v*MPH/3.6*(r.secs - t0); pts.push([r.secs, d]); }
+    if(d > 0) pts.forEach(p => { p[1] *= total/d; });   // the trace is a sample every 5 s: make it end on the run's real distance
+    else pts = [[0, 0], [r.secs, total]];
+  } else pts.push([r.secs, total]);
+  return { id:r.id, what, miles:r.miles, secs:r.secs, pts };
+}
+// y at x along the curve: column a is x, column b is y. Clamped to the ends.
+function along(pts, x, a, b){
+  const n = pts.length - 1;
+  if(x <= pts[0][a]) return pts[0][b]; if(x >= pts[n][a]) return pts[n][b];
+  let lo = 0, hi = n; while(hi - lo > 1){ const mid = (lo + hi) >> 1; if(pts[mid][a] <= x) lo = mid; else hi = mid; }
+  const p = pts[lo], q = pts[hi], span = q[a] - p[a];
+  return span > 0 ? p[b] + (q[b] - p[b])*(x - p[a])/span : q[b];
+}
+const ghostM = t => along(S.race.pts, t, 0, 1);   // how far the saved run had got by then, in metres
+const raceGap = () => along(S.race.pts, Math.min(runM(), S.race.miles*MI_M), 1, 0) - summary().secs;   // seconds ahead (+) or behind (−)
+function raceWord(){
+  const r = S.race, what = r.what, What = what.charAt(0).toUpperCase() + what.slice(1);
+  if(r.result){ const g = r.result.gap; return Math.abs(g) < 1 ? 'Level with ' + what : g > 0 ? 'Beat ' + what + ' by ' + fmtTime(g) : What + ' won by ' + fmtTime(-g); }
+  const g = raceGap(); return 'Race ended · ' + fmtTime(Math.abs(g)) + (g >= 0 ? ' ahead' : ' behind') + ' at ' + summary().miles.toFixed(2) + ' mi';
+}
+function raceOptions(){
+  const h = myHist().filter(r => r.miles >= 0.25 && r.secs >= 120), out = [], b = bestsOf(h);
+  const add = (r, what) => { if(!r) return; const o = out.find(x => x.r.id === r.id); if(o) o.what.push(what); else out.push({ r, what:[what] }); };
+  add(b.pace && b.pace.run, 'fastest'); add(b.miles && b.miles.run, 'farthest'); add(h[0], 'last run');
+  return out;
+}
+function openRace(){
+  const opts = raceOptions(), rows = $('raceRows'); rows.textContent = '';
+  opts.forEach(o => {
+    const r = o.r, row = document.createElement('div'); row.className = 'srow';
+    row.innerHTML = '<div class="t"><b></b><span class="tnum"></span></div><button class="pill raised" type="button">Race</button>';
+    row.querySelector('b').textContent = 'Your ' + o.what.join(' and ');
+    row.querySelector('span').textContent = r.miles.toFixed(2) + ' mi in ' + fmtTime(r.secs) + (r.pace ? ' · ' + fmtTime(r.pace) + ' /mi' : '') + ' · ' + dayName(r.at) + ' · ' + r.name;
+    row.querySelector('button').setAttribute('aria-label', 'Race your ' + o.what[0]);
+    row.querySelector('button').addEventListener('click', () => { closeSheets(); raceNext = ghostOf(r, 'your ' + o.what[0]); begin('free'); });
+    rows.appendChild(row);
+  });
+  setText('raceSum', opts.length ? 'First to the distance wins. Your saved run goes round the track beside you.' : '');
+  setText('raceNote', opts.length ? 'It starts like any quick start, at ' + quickMph().toFixed(1) + ' mph, and you set the pace. '
+      + (GOAL.cool ? 'A ' + GOAL.cool + '-minute cool-down follows the finish.' : 'The belt stops at the finish.')
+    : 'No runs to race yet. Finish a run of a quarter mile or more and it shows up here.');
+  openSheet('raceSheet');
+}
+$('qsRace').addEventListener('click', openRace);
+$('raceDone').addEventListener('click', closeSheets);
+{ const rp = $('raceSheet').querySelector('.sheet'); dragToClose(rp, rp); }
 
 /* ---------- Run ---------- */
 function holdRepeat(id, fn){
@@ -4759,6 +4970,15 @@ lapGlow.setAttribute('stroke-dasharray', '0 ' + lapLen.toFixed(1));
   t.setAttribute('x2', (a.x + nx).toFixed(1)); t.setAttribute('y2', (a.y + ny).toFixed(1));
   $('lapTicks').appendChild(t);
 });
+
+/* The track is drawn tilted, so on screen it's about a third as tall as it is wide. Hold its width to what the room
+   between the numbers and the buttons can take, or it runs into Pause and End workout. */
+function fitTrack(){
+  const wrap = document.querySelector('.trackwrap'), tr = wrap.firstElementChild;
+  if(!wrap.clientHeight){ fitTrack.k = null; return; }   // not on screen: measure when it is
+  tr.style.width = Math.max(320, Math.min(700, wrap.clientWidth, Math.floor(wrap.clientHeight/0.345))) + 'px';
+}
+addEventListener('resize', () => requestAnimationFrame(fitTrack));
 
 /* ---------- loop ---------- */
 let last = performance.now(), lastClock = '';
@@ -4817,7 +5037,7 @@ function render(){
   const p = PROGRAMS[S.prog], hasProg = p.segs.length > 0;
   const mph = S.kph/MPH, shown = (S.tKph/MPH > 0.05 && S.state === 'running') ? S.tKph/MPH : mph;
   const sum = summary();
-  setText('runTitle', hasProg ? p.name : quickName());
+  setText('runTitle', hasProg ? p.name : S.race ? 'Race · ' + S.race.what : quickName());
   setText('spdVal', shown.toFixed(1));
   setText('incVal', (S.state === 'running' ? S.tInc : Math.round(S.incline*2)/2).toFixed(1));
   // Slot 1 is distance in a program; in a free run distance sits beside the time, so slot 1 shows the climb.
@@ -4833,7 +5053,7 @@ function render(){
   const zs = $('mZones').children; for(let i = 0; i < 5; i++){ const on = i < z; if(zs[i].classList.contains('on') !== on) zs[i].classList.toggle('on', on); }
 
   if(hasProg){
-    show('headline', false); show('repCard', true);
+    show('headline', false); show('repCard', true); show('goalLine', false); show('coolCard', false);
     const at = segNow(p) || { i:p.segs.length - 1, seg:p.segs[p.segs.length - 1], left:0, frac:1, leftMi:p.segs[p.segs.length - 1].mi ? 0 : null };
     const next = p.segs[at.i + 1];
     setText('repNow', at.seg.label + ' · ' + at.seg.mph.toFixed(1) + ' mph');
@@ -4844,13 +5064,13 @@ function render(){
     setText('m4Label', 'Elapsed'); setText('m4', fmtTime(sum.secs));
   } else {
     show('headline', !S.cool); show('repCard', false);
-    show('coolCard', !!S.cool); show('goalLine', !!S.goal && !S.goalHit);
+    show('coolCard', !!S.cool); show('goalLine', !!S.goal && !S.goalHit && !S.race);
     if(S.cool){
       const left = Math.max(0, S.cool.until - S.elapsed);
-      setText('coolNow', 'Goal reached · ' + goalLabel(S.goal));
+      setText('coolNow', S.race ? raceWord() : 'Goal reached · ' + goalLabel(S.goal));
       setText('coolLeft', fmtTime(left));
       $('coolBar').style.width = (100*(1 - left/S.cool.len)).toFixed(1) + '%';
-    } else if(S.goal && !S.goalHit){
+    } else if(S.goal && !S.goalHit && !S.race){
       const left = Math.max(0, goalLeft()), done = 1 - left/S.goal.value;
       $('goalBar').style.width = (100*clamp(done, 0, 1)).toFixed(1) + '%';
       setHTML('goalText', '<b>' + (S.goal.kind === 'time' ? fmtTime(left) : left.toFixed(2) + ' mi') + '</b> to go');
@@ -4868,8 +5088,22 @@ function render(){
   $('runner').setAttribute('cx', pt.x.toFixed(1)); $('runner').setAttribute('cy', pt.y.toFixed(1));
   $('runnerHalo').setAttribute('cx', pt.x.toFixed(1)); $('runnerHalo').setAttribute('cy', pt.y.toFixed(1));
   $('runnerRing').setAttribute('cx', pt.x.toFixed(1)); $('runnerRing').setAttribute('cy', pt.y.toFixed(1));
-  setText('lapNum', 'Lap ' + (Math.floor(distM/LAP_M) + 1));
-  setText('lapToGo', Math.max(1, Math.round(LAP_M - distM % LAP_M)) + ' m to go');
+  // the saved run's place on the lap, while a race is on
+  const gd = $('ghostDot');
+  if(S.race && !S.goalHit){ const gp = lapPath.getPointAtLength((ghostM(sum.secs) % LAP_M)/LAP_M*lapLen); gd.style.display = ''; gd.setAttribute('cx', gp.x.toFixed(1)); gd.setAttribute('cy', gp.y.toFixed(1)); }
+  else if(gd.style.display !== 'none') gd.style.display = 'none';
+  if(S.race && !S.goalHit){
+    // In a race the middle of the track is the race: the time between you and the saved run, and what's left.
+    const g = raceGap(), left = Math.max(0, S.race.miles - sum.miles);
+    setText('lapNum', sum.secs < 5 || Math.abs(g) < 1 ? 'Level' : fmtTime(Math.abs(g)) + (g > 0 ? ' ahead' : ' behind'));
+    setText('lapToGo', left.toFixed(2) + ' mi to go');
+  } else {
+    setText('lapNum', 'Lap ' + (Math.floor(distM/LAP_M) + 1));
+    setText('lapToGo', Math.max(1, Math.round(LAP_M - distM % LAP_M)) + ' m to go');
+  }
+  // Whatever sits above the track (a goal's bar, a workout's step, the cool-down), the track fits the room left.
+  const mk = (hasProg ? 'p' : '') + (S.goal && !S.goalHit && !S.race ? 'g' : '') + (S.cool ? 'c' : '');
+  if(mk !== fitTrack.k){ fitTrack.k = mk; requestAnimationFrame(fitTrack); }
 
   if(S.state === 'paused'){
     setText('pElapsed', fmtTime(sum.secs));
@@ -4908,7 +5142,12 @@ function seedHistory(){
       hr, peakHr:hr + 18, kcal:Math.round(secs/60*(6 + inc/3)), est:true, zoneT:[60, secs*0.4, secs*0.35, secs*0.2, 0].map(Math.round),
       trace:Array.from({ length:Math.floor(secs/5) }, (_, k) => ({ t:k*5, mph, inc, hr:Math.round(hr - 25*Math.exp(-k/12) + Math.sin(k/9)*4) })) });
   }
-  saveHist(h); paintHome();
+  // ?runners=sample: a second runner, with some of the runs, to look at the week side by side.
+  if(/[?&]runners=sample\b/.test(location.search)){
+    RUNNERS.length = 0; RUNNERS.push({ id:'r1', name:'Sam', lb:172, weekGoal:4 }, { id:'r2', name:'Alex', lb:138, weekGoal:3 }); runnerId = 'r1';
+    h.forEach((r, i) => { if(i % 3 === 1) r.who = 'r2'; });
+  }
+  saveHist(h); paintMe(); paintHome();
 }
 function seedDemo(kind){
   if(!kind) return;
@@ -4917,6 +5156,11 @@ function seedDemo(kind){
     S.prog = 'free'; S.tKph = S.kph = 7.0*MPH; S.tInc = S.incline = 1; S.elapsed = 432; S.distM = 0.84*1609.344 + 0; S.kcal = 98; S.hr = 142; S.hrSum = 138*400; S.hrN = 400; S.state = 'running';
     S.distM = 1351.7; // lap 4, about 250 m to go
     if(kind === 'paused'){ pause(); S.kph = 0; }
+  } else if(kind === 'race'){
+    // a third of the way into a race against a 3.1-mile run, a few seconds up
+    const best = { id:1, miles:3.1, secs:1632, trace:Array.from({ length:327 }, (_, k) => ({ t:k*5, mph:6.6 + Math.sin(k/20)*0.5 })) };
+    S.prog = 'free'; S.race = ghostOf(best, 'your fastest'); S.goal = { kind:'dist', value:3.1, cool:3 };
+    S.tKph = S.kph = 7.0*MPH; S.tInc = S.incline = 1; S.elapsed = 742; S.distM = 1.46*MI_M; S.kcal = 172; S.hr = 151; S.hrSum = 146*700; S.hrN = 700; S.state = 'running';
   } else if(kind === 'workout'){
     const p = PROGRAMS.intervals; S.prog = 'intervals'; S.progT = 4*60 + 2*180 + 18; S.elapsed = S.progT;
     S.distM = S.progDist = 1351.7;
@@ -4980,7 +5224,7 @@ async function runTour(){
     await press('incUp', 260); await press('incUp', 3200);
     S.warp = 1; await press('stopBtn', 5200);                      // the summary
     await press('doneBtn', 1600);
-    await press('wStart', 3300);
+    await press('ws_intervals', 3300);
     skipTo(PROGRAMS.intervals.segs[0].d - 7);                       // the end of the warm-up
     S.warp = 3; await wait(9000);
     S.warp = 1; await press('stopBtn', 5200);

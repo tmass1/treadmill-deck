@@ -15,6 +15,9 @@ The current goal, in this order. Until it's done, the app isn't ready to hand to
 
 ## 1. Your runs, kept
 - [x] **Workout history** (1.9.0): every run of a minute or more is saved on the console: date, workout, time, miles, pace, climb, heart rate, the run over time. A History sheet from Home: this week's runs, miles and time, the streak, personal bests, and every run, each opening its own summary.
+- [x] **Runners** (1.15.0): up to four people, each with their own weight, History, bests and weekly goal. Switch at the foot of Home; with more than one, the week on Home shows them side by side.
+- [x] **Weekly goal, and miles by day, week and month** (1.15.0): a runs-a-week goal on Home, and a chart in History with this month's and this year's miles.
+- [x] **Home's card row** (1.15.0): Just run, this week and every workout as cards that scroll sideways, each with its own Start.
 - [x] **Personal bests** (1.9.0): longest run, longest time, fastest pace over a mile, most climb. A new best says so on the Done screen.
 - [ ] **Strava**: connect once, then each run uploads with its speed, incline and heart rate. Also a file export (TCX) for anything else.
 - [x] **Backup** (1.9.1): each run is uploaded to the site (`/runs`, behind the deck key), kept for good, so a factory reset doesn't lose it.
@@ -32,7 +35,7 @@ The current goal, in this order. Until it's done, the app isn't ready to hand to
 ## 3. Bigger
 - [ ] **Bluetooth treadmill (FTMS)**: the console shows up to Zwift, Peloton and other apps (on the gym Apple TV) as a smart treadmill: they read speed and set incline.
 - [ ] **Real routes**: load a GPX of a real climb or race; incline follows the terrain as distance goes by.
-- [ ] **Race your past self**: a ghost runner on the lap track from your best at the same workout.
+- [x] **Race your past self** (1.15.0): Just run → Race puts your fastest, farthest or last run on the lap track beside you, over the same distance, with how far ahead or behind you are. Still to do: a ghost for a program, from your best at that workout.
 
 ## 4. Small things
 - [x] **Ring cameras** (1.10.0–1.10.17): pictures and live view through Home Assistant, choose which show, and the doorbell opens on the screen mid-run.

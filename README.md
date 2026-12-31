@@ -17,7 +17,9 @@ generation, but it hasn't been tried on any.
 - **The run:** time and miles side by side, a lap track, pace, feet climbed, heart-rate zone.
 - **Heart rate** from any Bluetooth heart-rate strap, or an Apple Watch through a broadcast app.
 - **After the run:** heart rate, speed and incline over time, and time in each zone.
-- **History:** every run kept, with weekly totals, a streak and personal bests.
+- **History:** every run kept, with weekly totals, a streak, personal bests and miles by day, week and month.
+- **Runners:** up to four people, each with their own weight, history and weekly goal.
+- **Race a run:** your fastest, farthest or last run goes round the track beside you, with how far ahead or behind you are.
 - **Apple Fitness:** for now only with your own site and key: runs go to the site, and an iPhone
   Shortcut logs them as workouts so they count toward the rings (steps below).
 - **Calories** from your weight, as active calories (what Apple Fitness counts); a distance calibration.
