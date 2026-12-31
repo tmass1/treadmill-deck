@@ -53,7 +53,7 @@ put a key, a keystore, an APK, a home address or an account id in this repo; it 
 
 ## Publishing an update
 1. `bash android/release.sh <version> "<notes>"`: bumps the version, builds and signs, stops if the APK holds the site key or the account id, writes the APK and `manifest.json` to the private repo's `releases/`, and puts both in KV (`pub:*` and `upd:*`) with wrangler (its own login, or `CLOUDFLARE_API_TOKEN` if set; the account id is in `secrets.env`).
-   If it says publishing failed, the version is already bumped and the files are in `releases/`: publish those same files (APK before manifest, `pub:` and `upd:`) rather than running it again, which would bump the version again.
+   If it says publishing failed, the version is already bumped and the files are in `releases/`: publish those same files with `bash android/publish.sh <version>` (it checks the manifest and the APK's SHA-256, then puts the APK before the manifest, `pub:` and `upd:`) rather than running release.sh again, which would bump the version again. That's also how a release built somewhere without a Cloudflare login goes out (1.15.0 was built in a cloud session and published from the Mac).
 2. Commit the version bump here and `releases/` in the private repo; push both.
 3. Site or Worker changes: `npx wrangler@4 deploy` (runs `tools/make-site.mjs`).
 4. The app reads `<site>/app/manifest.json` (`Updater.DEFAULT_MANIFEST`), with no key. It must stay reachable: moving it needs a release from the old URL first. Consoles older than the public build read `/update/manifest.json` with the key, which is why `release.sh` still publishes to `upd:*`; that stops once none are left.
