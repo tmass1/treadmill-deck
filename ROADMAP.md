@@ -15,7 +15,7 @@ The current goal, in this order. Until it's done, the app isn't ready to hand to
 
 ## 1. Your runs, kept
 - [x] **Workout history** (1.9.0): every run of a minute or more is saved on the console: date, workout, time, miles, pace, climb, heart rate, the run over time. A History sheet from Home: this week's runs, miles and time, the streak, personal bests, and every run, each opening its own summary.
-- [x] **Runners** (1.15.0): up to four people, each with their own weight, History, bests and weekly goal. Switch at the foot of Home; with more than one, the week on Home shows them side by side.
+- [x] **Runners** (1.15.0): up to four people, each with their own weight, History, bests and weekly goal. Switch from the avatar at the top left of Home; with more than one, the week on Home shows them side by side.
 - [x] **Weekly goal, and miles by day, week and month** (1.15.0): a runs-a-week goal on Home, and a chart in History with this month's and this year's miles.
 - [x] **Home's card row** (1.15.0): Just run, this week and every workout as cards that scroll sideways, each with its own Start.
 - [x] **Personal bests** (1.9.0): longest run, longest time, fastest pace over a mile, most climb. A new best says so on the Done screen.

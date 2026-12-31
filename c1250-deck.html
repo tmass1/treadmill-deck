@@ -1718,12 +1718,27 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .wkrow .n .lead{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--foreground)}
 .wkrow .lead .ico{width:16px;height:16px;margin-right:4px}
 .avatar{width:44px;height:44px;border-radius:9999px;display:grid;place-items:center;flex:none;font-size:18px;font-weight:600;background:var(--secondary);color:var(--foreground)}
-.who{display:flex;align-items:center;gap:8px;min-width:0}
-.who .pill{height:48px;padding:0 18px 0 6px;font-size:16px;gap:0}
-.who .pill .avatar{width:36px;height:36px;font-size:15px;margin-right:10px}
-.who .pill.add{padding:0 18px}
-.who .pill.add .ico{width:20px;height:20px;margin-right:8px}
-.who .pill[aria-pressed="true"] .avatar{box-shadow:0 0 0 2px var(--info)}
+/* The picked runner, top left: big enough to see whose run it is before starting. */
+.home .topbar{min-height:64px}
+.home .topbar .left{align-items:center;min-width:0;position:relative;z-index:1}   /* above the badges: it's the only way to switch runners */
+.home .topbar .right{flex:none}
+/* When the badges leave no room for the name, it wraps out of sight and the avatar stands alone. */
+.runnow{display:flex;flex-wrap:wrap;align-items:center;min-width:64px;height:64px;overflow:hidden;padding:0 16px 0 2px;border-radius:9999px;color:var(--foreground);transition:transform .1s ease}
+.runnow:active{transform:scale(.97)}
+.runnow .avatar{width:60px;height:60px;margin:2px 16px 2px 0;font-size:26px;box-shadow:0 0 0 2px var(--info)}
+.runnow b{flex:1 1 72px;min-width:0;line-height:64px;text-align:left;font-size:26px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Who's running? The runners side by side, big enough to hit from the belt. */
+.whogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:16px}
+.whotile{display:flex;flex-direction:column;align-items:center;min-width:0;padding:28px 12px 24px;border-radius:var(--radius-lg);color:var(--foreground);transition:transform .1s ease}
+.whotile:active{transform:scale(.97)}
+.whotile .avatar{width:96px;height:96px;font-size:38px;margin-bottom:16px}
+.whotile .avatar .ico{width:36px;height:36px}
+.whotile.on .avatar{box-shadow:0 0 0 3px var(--info)}
+.whotile b{max-width:100%;font-size:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whotile span:last-child{margin-top:4px;font-size:16px;color:var(--muted-foreground)}
+.runnow b .ico{width:22px;height:22px;margin-left:8px;vertical-align:middle;color:var(--muted-foreground)}
+.app[data-photo] .home .runnow .ico{color:var(--foreground)}
+.runnow b::before{content:"";display:block;width:72px}   /* a short name still asks for the 72px above, or it would wrap away too */
 .histhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .histhead .seg{width:300px;flex:none}
 .histhead .seg button{height:44px;font-size:15px}
@@ -1771,6 +1786,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .stat b{font-size:32px;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 .stat b small{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted-foreground);margin-left:6px;text-transform:uppercase}
 .homefoot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.homefoot .now{display:flex;align-items:baseline;gap:12px;flex:none;margin-left:auto}
 /* History */
 .dialog.hist{width:min(820px,100%);max-height:calc(100% - 32px)}
 .hstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
@@ -1957,7 +1973,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .no-flexgap .wkbig > * + *{margin-left:10px}
 .no-flexgap .wkrow > * + *{margin-left:12px}
 .no-flexgap .wkrow .t > * + *{margin-top:6px}
-.no-flexgap .who > * + *{margin-left:8px}
+.no-flexgap .home .topbar{margin-bottom:20px}   /* the rail's own margin keeps the fallback from adding this */
+.no-flexgap .homefoot .now > * + *{margin-left:12px}
 .no-flexgap .histhead > * + *{margin-left:16px}
 .no-flexgap .sleep .dialog > * + *{margin-top:22px}
 .no-flexgap .sleep .hero > * + *{margin-top:4px}
@@ -2083,7 +2100,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
   <!-- Home -->
   <section class="screen home" id="home" data-density="touch" aria-label="Home">
     <div class="topbar">
-      <div class="left"><span class="clock tnum" id="clock">--:--</span><span class="day" id="day"></span></div>
+      <div class="left" id="whoNow" aria-label="Who's running"></div>
       <div class="right">
         <button class="badge" id="connBadge" type="button" data-s="info" hidden><i class="dot"></i><span id="connBadgeText">Demo</span></button>
         <button class="badge" id="upBadge" type="button" data-s="info" hidden><i class="dot"></i><span id="upBadgeText">Update ready</span></button>
@@ -2126,7 +2143,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
     </div>
 
     <div class="homefoot">
-      <div class="who" id="who" aria-label="Who's running"></div>
+      <div class="now"><span class="clock tnum" id="clock">--:--</span><span class="day" id="day"></span></div>
     </div>
   </section>
 
@@ -2411,6 +2428,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
       <div class="seg well" id="goalSeg" role="radiogroup" aria-label="Goal"></div>
       <div class="ivgrid" id="goalGrid"></div>
       <p class="goalnote" id="goalNote"></p>
+    </div>
+  </div>
+
+  <!-- Who's running?: from the avatar at the top left of Home -->
+  <div class="overlay bottom" id="whoSheet" hidden>
+    <div class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="whoTitle" data-density="touch">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheethead"><h2 id="whoTitle">Who's running?</h2><button class="pill ghost" id="whoEdit" type="button">Edit</button><button class="pill raised" id="whoDone" type="button">Done</button></div>
+      <div class="whogrid" id="who"></div>
     </div>
   </div>
 
@@ -3545,7 +3571,7 @@ function toast(html, withHelp, stay){
 $('toastClose').addEventListener('click', () => $('toast').hidden = true);
 
 /* ---------- sheets ---------- */
-const SHEETS = ['settings', 'upSheet', 'hrSheet', 'help', 'diagSheet', 'tvSheet', 'histSheet', 'meSheet', 'camSheet', 'camLive', 'ivSheet', 'goalSheet', 'raceSheet', 'safetySheet', 'phoneSheet', 'phoneCtlSheet'];
+const SHEETS = ['settings', 'upSheet', 'hrSheet', 'help', 'diagSheet', 'tvSheet', 'histSheet', 'meSheet', 'whoSheet', 'camSheet', 'camLive', 'ivSheet', 'goalSheet', 'raceSheet', 'safetySheet', 'phoneSheet', 'phoneCtlSheet'];
 function openSheet(id){ SHEETS.forEach(s => show(s, s === id)); const b = $(id).querySelector('button'); if(b) b.focus({ preventScroll:true }); }
 function closeSheets(){ SHEETS.forEach(s => show(s, false)); unscroll(); }
 // The page never scrolls, but Android's keyboard (and focusing a field) can push the whole screen up inside
@@ -4699,6 +4725,7 @@ const ICON = {
   adjust:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>',
   timer:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>',
   crown:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>',
+  down:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
   plus:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
 };
 function weekOf(id){
@@ -4727,11 +4754,18 @@ function paintWeek(){
   setHTML('wkBody', html);
 }
 function paintWho(){
-  setHTML('who', RUNNERS.map(r => { const on = r.id === runnerId;
-    return '<button class="pill ' + (on ? 'raised' : 'ghost') + '" type="button" data-who="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? r.name + ', running now. Edit' : 'Switch to ' + r.name) + '"><span class="avatar">' + esc(initial(r.name)) + '</span>' + esc(r.name) + '</button>'; }).join('')
-    + (RUNNERS.length < RUN_MAX ? '<button class="pill ghost add" type="button" data-who="+">' + ICON.plus + 'Add runner</button>' : ''));
+  // The picked runner sits top left; a tap opens Who's running? to switch, edit or add.
+  const r = me(), face = x => '<span class="avatar" aria-hidden="true">' + esc(initial(x.name)) + '</span>';
+  setHTML('whoNow', '<button class="runnow" type="button" id="whoBtn" aria-label="' + esc(r.name) + ', selected. Change runner">' + face(r) + '<b>' + esc(r.name) + ICON.down + '</b></button>');
+  setHTML('who', RUNNERS.map(x => { const on = x.id === r.id, n = weekOf(x.id).runs;
+    return '<button class="whotile ' + (on ? 'on raised' : '') + '" type="button" data-who="' + esc(x.id) + '" aria-pressed="' + on + '">' + face(x) + '<b>' + esc(x.name) + '</b><span>' + (on ? 'Selected' : n ? n + (n === 1 ? ' run' : ' runs') + ' this week' : 'No runs this week') + '</span></button>'; }).join('')
+    + (RUNNERS.length < RUN_MAX ? '<button class="whotile" type="button" data-who="+"><span class="avatar" aria-hidden="true">' + ICON.plus + '</span><b>Add runner</b></button>' : ''));
+  setText('whoEdit', 'Edit ' + r.name);
 }
-$('who').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if(!b) return; if(b.dataset.who === '+') addRunner(); else pickRunner(b.dataset.who); });
+$('whoNow').addEventListener('click', e => { if(e.target.closest('button')) openSheet('whoSheet'); });
+$('who').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if(!b) return; if(b.dataset.who === '+') return addRunner(); if(b.dataset.who !== runnerId) pickRunner(b.dataset.who); closeSheets(); });
+$('whoEdit').addEventListener('click', () => openMe('home'));
+$('whoDone').addEventListener('click', closeSheets);
 function workoutCard(k, next){
   const p = PROGRAMS[k], last = myHist().find(r => r.prog === k) || null;
   return '<div class="panel card wcard" data-k="' + esc(k) + '">'
