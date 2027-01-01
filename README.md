@@ -79,7 +79,8 @@ That gives `android/c1250-deck.apk`. Private settings come from a folder next to
   `CLOUDFLARE_ACCOUNT_ID`
 - `keystore/c1250deck.jks`, the signing key
 
-Without it, the build makes a throwaway signing key. The site key never goes in the APK: you type it
+A release build needs `KS_PASS`. A debug build (`DECK_DEBUG=1`) without it makes a throwaway signing
+key. The site key never goes in the APK: you type it
 into the console (Settings → Treadmill → Diagnostics → Site key), and `release.sh` stops if the APK
 holds it. Keep your signing key safe: a console only takes updates signed with the key it was
 installed with.

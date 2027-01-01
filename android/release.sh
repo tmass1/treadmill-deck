@@ -22,6 +22,7 @@ PRIV="${DECK_PRIVATE:-$APP/../../treadmill-deck-private}"
 if [ -f "$PRIV/secrets.env" ]; then set -a; . "$PRIV/secrets.env"; set +a; fi
 KS="${DECK_KEYSTORE:-$PRIV/keystore/c1250deck.jks}"
 
+[ -n "${KS_PASS:-}" ] || { echo "KS_PASS is not set. A release needs the keystore password in the environment or in secrets.env."; exit 1; }
 [ -f "$KS" ] || { echo "The signing key isn't at $KS; updates must be signed with the original key."; exit 1; }
 
 OLD=$(grep -o 'android:versionCode="[0-9]*"' "$M" | grep -o '[0-9]*')
