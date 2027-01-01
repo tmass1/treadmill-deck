@@ -18,7 +18,12 @@ DECK_SITE="${DECK_SITE:-https://treadmill-deck.tommymassaro.com}"
 # DECK_DEBUG=1 makes a debuggable build, with the page open to Chrome's inspector. Never release one.
 DEBUG_FLAG=""; [ -z "${DECK_DEBUG:-}" ] || DEBUG_FLAG="--debug-mode"
 KS="${DECK_KEYSTORE:-$PRIV/keystore/c1250deck.jks}"
-KS_PASS="${KS_PASS:-c1250deck}"
+# Release builds must have the keystore password; never fall back to a default.
+# Debug builds (DECK_DEBUG=1) can sign with a throwaway key when KS_PASS is unset.
+if [ -z "${DECK_DEBUG:-}" ] && [ -z "${KS_PASS:-}" ]; then
+  echo "KS_PASS is not set. A release build needs the keystore password in the environment or in secrets.env." >&2
+  exit 1
+fi
 LIBS="$APP/lib/okhttp-3.14.9.jar:$APP/lib/okio-1.17.6.jar"
 
 # Empty the build folder instead of replacing it: a Dropbox ignore mark lives on the folder itself.
@@ -78,6 +83,11 @@ cp "$B/base.apk" "$B/unsigned.apk"
 (cd "$B/dex" && zip -q "$B/unsigned.apk" classes*.dex)
 "$BT/zipalign" -f -p 4 "$B/unsigned.apk" "$B/aligned.apk"
 
+if [ -n "${DECK_DEBUG:-}" ] && [ -z "${KS_PASS:-}" ]; then
+  echo "   no KS_PASS: signing this debug build with a throwaway key"
+  KS="$B/debug.jks"
+  KS_PASS="$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+fi
 if [ ! -f "$KS" ]; then
   echo "   no signing key at $KS: making a new one (a console running another key's build can't update to this one)"
   mkdir -p "$(dirname "$KS")"
